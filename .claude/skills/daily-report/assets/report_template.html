@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily data report __TITLE__</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --card:#fff; --ink:#191919; --muted:#666; --rule:#e4e4e4;
+  --series:#257de0; --ok:#0a7a20; --warn:#a05a00; --fail:#c62828; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111; --card:#191919; --ink:#efefef; --muted:#9c9c9c;
+  --rule:#333; --series:#338ced; --ok:#4cc460; --warn:#e0a040; --fail:#ef6b6b; } }
+body { font:14px/1.5 -apple-system,system-ui,sans-serif; background:var(--bg); color:var(--ink); margin:0; }
+main { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--rule); padding-bottom:4px; }
+.muted { color:var(--muted); } .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:12px 14px; }
+.card h3 { font-size:13px; margin:0 0 6px; font-weight:600; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+.kpi b { display:block; font-size:22px; } .kpi span { color:var(--muted); font-size:12px; }
+table { border-collapse:collapse; width:100%; } th,td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--rule); }
+th { color:var(--muted); font-weight:500; font-size:12px; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+.badge { font-weight:600; font-size:12px; } .OK { color:var(--ok); } .WARN { color:var(--warn); } .FAIL { color:var(--fail); }
+.banner { padding:10px 14px; border-radius:8px; border:1px solid var(--rule); margin:12px 0; }
+.chart { width:100%; height:auto; } .grid { stroke:var(--rule); stroke-width:1; }
+.axis { fill:var(--muted); font-size:11px; } .value { fill:var(--ink); font-size:11px; }
+.line { fill:none; stroke:var(--series); stroke-width:2; stroke-linejoin:round; }
+.dot { fill:var(--series); stroke:var(--card); stroke-width:2; } .bar { fill:var(--series); }
+.hit { fill:transparent; } .hit:hover { fill:color-mix(in srgb, var(--series) 12%, transparent); }
+</style>
+</head>
+<body><main>
+<h1>Daily data report</h1><div class="muted">Generated __GENERATED__</div>
+__BODY__
+</main></body>
+</html>

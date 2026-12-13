@@ -1,0 +1,29 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets: never commit real credentials (the template stays tracked)
+.env
+.env.*
+!.env.example
+
+# Generated pipeline output
+.claude/skills/*/data/
+.claude/skills/*/logs/
+.claude/skills/daily-report/reports/
+.claude/skills/visualize/visualizations/dashboard.html
+.claude/agents/orchestrator/runs/
+
+# Tooling / OS noise
+.ipynb_checkpoints/
+.DS_Store
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/

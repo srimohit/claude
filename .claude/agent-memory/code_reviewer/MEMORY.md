@@ -1,0 +1,1 @@
+- [Skills pipeline review context](project_skills_pipeline.md) — fetch/migrate/visualize/report structure, python -I import constraint, log-regex coupling, open issues as of 2026-12-12
