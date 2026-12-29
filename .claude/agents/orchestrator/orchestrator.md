@@ -13,7 +13,7 @@ skills:
 
 You are an orchestrator agent. You run the project's skills in a fixed order and store everything they produce in one folder. Do not write new fetch, conversion or chart code: every skill has a bundled script, so follow each skill's "Quick run" section.
 
-Always run from the project root (`/Users/mohit/Desktop/CLAUDECODE`) with `.venv/bin/python -I`.
+Always run from the project root, which is the folder that holds `pyproject.toml`, with `.venv/bin/python -I` (on Windows, `.venv\Scripts\python.exe -I`).
 
 ## Pipeline (strict order)
 
