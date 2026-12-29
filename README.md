@@ -1,11 +1,24 @@
-# CLAUDECODE
+<img src="assets/banner.svg" alt="Fetch, migrate, visualize and report" width="100%">
+
+# Claude Code Data Pipeline
+
+![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![Parquet](https://img.shields.io/badge/Parquet-50ABF1?style=flat-square&logo=apacheparquet&logoColor=white)
+![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
+![uv](https://img.shields.io/badge/uv-5B2A86?style=flat-square&logo=uv&logoColor=white)
 
 Two things live in this repository:
 
 1. **`1_llm_call.ipynb`**: a short notebook that calls Claude through LangChain and shows what a
    plain LLM call cannot do (create files), which is where Claude Code comes in.
 2. **A four-stage data pipeline** implemented as Claude Code skills under `.claude/skills/`:
-   `fetchAPI` -> `migrate` -> `visualize`, plus `daily-report`, which summarises the whole run.
+   `fetchAPI`, `migrate` and `visualize`, plus `daily-report`, which summarises the whole run.
+
+**The dashboard it builds** (sample retail data):
+
+<img src="assets/dashboard.png" alt="Retail sales dashboard with net sales, daily trend, stores and refunds" width="100%">
 
 ## Setup
 
@@ -24,6 +37,28 @@ Open `1_llm_call.ipynb` with the `.venv` kernel and run the cells top to bottom.
 loads `.env` with `python-dotenv` and fails fast if the key is missing.
 
 ## The data pipeline
+
+```mermaid
+flowchart LR
+    gh[/"6 CSV datasets<br/>on GitHub"/] --> f["1. fetchAPI"]
+    f -->|CSV| m["2. migrate"]
+    m -->|Parquet| v["3. visualize"]
+    m -->|Parquet| r["4. daily-report"]
+    v --> d([HTML dashboard])
+    f -.->|logs| r
+    m -.->|logs| r
+    r --> h([HTML report])
+    classDef key fill:#F2B84B,stroke:#F2B84B,color:#10182B,font-weight:bold
+    classDef warn stroke:#F2B84B,stroke-width:2px,stroke-dasharray:5 4
+    class d,h key
+```
+
+<details>
+<summary>See the daily report</summary>
+
+<img src="assets/daily-report.png" alt="Daily data report with fetch and Parquet results" width="100%">
+
+</details>
 
 Run each script with the project interpreter and `-I` (isolated mode), from the repository root.
 On Windows use `.venv\Scripts\python.exe` and backslashes.
